@@ -4,7 +4,11 @@ An independent full-stack automotive service center website using React.js, Reac
 
 ## Migrating an existing QueueNova Web installation
 
-See `REACT-MIGRATION.md`. This release uses the same `.env`, database URI, seeded accounts and Gemini provider as the vanilla release. Do not reseed an existing database. Work on a separate `react-migration` branch. Run `npm install` (not `npm ci` until the lockfile is refreshed), `npm run build`, `npm test`, `npm run test:frontend`, and `npm audit`.
+See `REACT-MIGRATION.md`. This release uses the same `.env`, database URI, seeded accounts and Gemini provider as the vanilla release. Do not reseed an existing database. Work on a separate `react-migration` branch. Run `npm install` (or `npm ci` with a synchronized React lockfile), `npm run build`, `npm test`, `npm run test:frontend`, and `npm audit`.
+
+## React verification and runtime assets
+
+Run `npm run build`, `npm test`, `npm run test:frontend`, and `npm audit`. The frontend fixture test checks 52 views and stable record keys, and fails on React key warnings. The Express server serves the locally built stylesheets, Chart.js, QR scanner, Socket.IO client and Vite bundle from the same origin. With the server running, execute `node client/tests/runtime-assets.mjs` in a second terminal to check that these assets are returned with correct content types and AI configuration is present. This is a read-only HTTP check, not a browser interaction or Gemini response test. Verify authenticated workflows separately.
 
 ## Start on Windows
 

@@ -12,8 +12,12 @@ export const date = x => x ? new Date(x).toLocaleString('en-PK', { dateStyle: 'm
 export const day = x => x ? new Date(x).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' }) : '';
 export const today = () => day(new Date());
 export const types = ['Car', 'SUV', 'Motorcycle', 'Van', 'Pickup', 'Truck'];
-export const combine = (...parts) => React.Children.toArray(parts);
-export function joinViews(items, separator = '') { return items.length ? React.Children.toArray(items.flatMap((item, i) => i && separator ? [separator, item] : [item])) : ''; }
+export const combine = (...parts) => parts.map((part, index) => React.createElement(React.Fragment, { key: `part-${index}` }, part));
+// Stable identity is assigned from the original data, before rendering a list.
+export function mapViews(items, render, keyOf, separator = '') {
+    if (!items.length) return '';
+    return items.map((item, index) => <React.Fragment key={keyOf(item)}>{index > 0 ? separator : null}{render(item, index)}</React.Fragment>);
+}
 export async function api(path, method = 'GET', body) { let response; try {
     response = await fetch('/api' + path, { method, headers: { 'Content-Type': 'application/json', 'X-QN-Request': '1' }, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(40000) });
 }
@@ -45,25 +49,25 @@ export function EmptyState({ title = 'Nothing here yet', desc = 'Records will ap
 export const empty = (title, desc, icon) => <EmptyState {...{ title, desc, icon }}/>;
 export function Metric({ label, value, icon = 'chart', color = '' }) { return <div className="card metric"><div className="row between"><span className="small">{label}</span>{tile(icon, color)}</div><div className="value">{esc(value)}</div></div>; }
 export const metric = (label, value, icon, color) => <Metric {...{ label, value, icon, color }}/>;
-export function DataTable({ headers, rows }) { return rows.length ? <div className="tablewrap"><table><thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div> : empty(); }
-export const table = (headers, rows) => <DataTable headers={headers} rows={rows}/>;
+export function DataTable({ headers, rows, rowIds = [] }) { return rows.length ? <div className="tablewrap"><table><thead><tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={rowIds[i] ?? i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div> : empty(); }
+export const table = (headers, rows, rowIds) => <DataTable headers={headers} rows={rows} rowIds={rowIds}/>;
 function inputAttributes(spec) { const out = {}; const names = { required: 'required', min: 'min', max: 'max', step: 'step', maxlength: 'maxLength', minlength: 'minLength', autocomplete: 'autoComplete', placeholder: 'placeholder', readonly: 'readOnly' }; for (const m of spec.matchAll(/([a-z]+)(?:="([^"]*)")?/g)) {
     if (names[m[1]])
         out[names[m[1]]] = m[2] ?? true;
 } return out; }
 export function Field({ label, name, type = 'text', value = '', attrs = '' }) { return <label className="field">{label}<input name={name} type={type} defaultValue={value ?? ''} {...inputAttributes(attrs)}/></label>; }
-export const field = (label, key, value = '', type = 'text', attrs = '') => <Field label={label} name={key} {...{ value, type, attrs }}/>;
-export const area = (label, key, value = '') => <label className="field">{label}<textarea name={key} defaultValue={value ?? ''} maxLength={2000}/></label>;
-export function SelectField({ label, name, options, value = '', multiple = false, onChange }) { const choices = options.map(o => typeof o === 'string' ? { value: o, label: o } : o); const selected = multiple ? (Array.isArray(value) ? value.map(String) : []) : String(value ?? ''); const initial = multiple ? selected : choices.some(o => String(o.value) === selected) ? selected : choices[0]?.value ?? ''; return <label className="field">{label}<select name={name} multiple={multiple} required={!multiple && !choices.some(o => o.value === '')} defaultValue={initial} onChange={onChange}>{choices.map((o, i) => <option key={`${o.value}-${i}`} value={o.value}>{o.label}</option>)}</select></label>; }
-export const select = (label, key, options, value = '', multiple = false) => <SelectField label={label} name={key} {...{ options, value, multiple }}/>;
-export const check = (label, key, value = true) => <label className="check"><input type="checkbox" name={key} defaultChecked={Boolean(value)}/>{label}</label>;
+export const field = (label, key, value = '', type = 'text', attrs = '') => <Field key={key} label={label} name={key} {...{ value, type, attrs }}/>;
+export const area = (label, key, value = '') => <label key={key} className="field">{label}<textarea name={key} defaultValue={value ?? ''} maxLength={2000}/></label>;
+export function SelectField({ label, name, options, value = '', multiple = false, onChange }) { const choices = options.map(o => typeof o === 'string' ? { value: o, label: o } : o); const selected = multiple ? (Array.isArray(value) ? value.map(String) : []) : String(value ?? ''); const initial = multiple ? selected : choices.some(o => String(o.value) === selected) ? selected : choices[0]?.value ?? ''; return <label className="field">{label}<select name={name} multiple={multiple} required={!multiple && !choices.some(o => o.value === '')} defaultValue={initial} onChange={onChange}>{choices.map(o => <option key={String(o.value)} value={o.value}>{o.label}</option>)}</select></label>; }
+export const select = (label, key, options, value = '', multiple = false) => <SelectField key={key} label={label} name={key} {...{ options, value, multiple }}/>;
+export const check = (label, key, value = true) => <label key={key} className="check"><input type="checkbox" name={key} defaultChecked={Boolean(value)}/>{label}</label>;
 export const options = (rows, label = name) => rows.map(x => ({ value: oid(x), label: label(x) }));
 export function values(form) { const out = {}; for (const el of form.elements) {
     if (!el.name)
         continue;
     out[el.name] = el.type === 'checkbox' ? el.checked : el.multiple ? [...el.selectedOptions].map(o => o.value) : el.type === 'number' ? (el.value === '' ? undefined : Number(el.value)) : el.value;
 } return out; }
-export function markdown(t) { return React.Children.toArray(esc(t).split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|^#{1,4} .+$)/gm).map(part => part.startsWith('**') && part.endsWith('**') ? <strong>{part.slice(2, -2)}</strong> : part.startsWith('`') && part.endsWith('`') ? <code>{part.slice(1, -1)}</code> : /^#{1,4} /.test(part) ? <strong>{part.replace(/^#{1,4} /, '')}</strong> : part)); }
+export function markdown(t) { return React.Children.toArray(esc(t).split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|^#{1,4} .+$)/gm).map((part, index) => part.startsWith('**') && part.endsWith('**') ? <strong key={index}>{part.slice(2, -2)}</strong> : part.startsWith('`') && part.endsWith('`') ? <code key={index}>{part.slice(1, -1)}</code> : /^#{1,4} /.test(part) ? <strong key={index}>{part.replace(/^#{1,4} /, '')}</strong> : part)); }
 export function theme(mode = localStorage.getItem('qn-theme') || 'dark') { localStorage.setItem('qn-theme', mode); document.documentElement.dataset.theme = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode; return mode; }
 function store(initial) { let value = initial; const listeners = new Set(); return { get: () => value, set(next) { value = next; for (const fn of listeners)
         fn(); }, subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); } }; }
@@ -91,7 +95,7 @@ finally {
 export function ModalHost() { const c = useSyncExternalStore(modalStore.subscribe, modalStore.get); const ref = useRef(null); useLayoutEffect(() => { const d = ref.current; if (c && !d.open)
     d.showModal(); if (!c && d.open)
     d.close(); }, [c]); return <dialog ref={ref} id="modal" aria-labelledby="modal-title" onCancel={e => { e.preventDefault(); closeModal(); }}><div id="modal-content">{c && <ModalContent key={c.id} config={c}/>}</div></dialog>; }
-function BookingFields({ extra, slots }) { const dates = [...new Set(slots.map(s => day(s.startTime)))]; const [selected, setSelected] = useState(dates[0]); const choices = slots.filter(s => day(s.startTime) === selected).map(s => ({ value: s._id, label: `${date(s.startTime)} · ${name(s.bayId)}` })); return <>{extra}<SelectField name="bookingDate" label="Available date" options={dates} value={selected} onChange={e => setSelected(e.target.value)}/><SelectField key={selected} name="slotId" label="Time slot" options={choices}/></>; }
+function BookingFields({ extra, slots }) { const dates = [...new Set(slots.map(s => day(s.startTime)))]; const [selected, setSelected] = useState(dates[0]); const choices = slots.filter(s => day(s.startTime) === selected).map(s => ({ value: s._id, label: `${date(s.startTime)} Â· ${name(s.bayId)}` })); return <>{extra}<SelectField name="bookingDate" label="Available date" options={dates} value={selected} onChange={e => setSelected(e.target.value)}/><SelectField key={selected} name="slotId" label="Time slot" options={choices}/></>; }
 export const bookingFields = (extra, slots) => <BookingFields {...{ extra, slots }}/>;
 export const setScanResult = v => scanStore.set(v);
 function ScanResult() { return useSyncExternalStore(scanStore.subscribe, scanStore.get, scanStore.get); }
