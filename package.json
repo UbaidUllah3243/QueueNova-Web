@@ -1,19 +1,20 @@
 {
   "name": "queuenova-web",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "postinstall": "node server/scripts/assets.js",
-    "build": "tailwindcss -i public/css/tailwind.input.css -o public/css/tailwind.css --minify && node server/scripts/assets.js",
-    "dev": "node --watch server/server.js",
+    "build": "tailwindcss -i public/css/tailwind.input.css -o public/css/tailwind.css --minify && node server/scripts/assets.js && vite build --config vite.config.mjs",
+    "dev": "npm run build && node --watch server/server.js",
     "start": "node server/server.js",
     "seed": "node server/scripts/seed.js",
     "test": "node --test server/tests/*.test.js",
-    "test:integration": "node --test server/tests/integration.integration.js"
+    "test:integration": "node --test server/tests/integration.integration.js",
+    "test:frontend": "node --test client/tests/frontend.test.mjs"
   },
   "dependencies": {
     "@fontsource/plus-jakarta-sans": "^5.1.0",
@@ -31,10 +32,14 @@
     "nodemailer": "10.6.6",
     "pdfkit": "^0.16.0",
     "qrcode": "^1.5.4",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
     "supertest": "^7.0.0",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.0.0"
   }
 }

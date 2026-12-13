@@ -1,11 +1,15 @@
 # QueueNova — Waiting, reinvented.
 
-An independent full-stack automotive service center website using HTML5, CSS3, modular Vanilla JavaScript, Node.js, Express, Mongoose/MongoDB, Socket.IO, Chart.js, QR utilities and the Gemini REST API. It adopts the Nova Spark branding and Midnight Nova palette from the supplied interactive mobile reference, but uses a responsive desktop-first web layout. No React or Firebase.
+An independent full-stack automotive service center website using React.js, React Router, Vite, CSS3, Tailwind CSS, Node.js, Express, Mongoose/MongoDB, Socket.IO, Chart.js, QR utilities and the Gemini REST API. It adopts the Nova Spark branding and Midnight Nova palette from the supplied interactive mobile reference, but uses a responsive desktop-first web layout. A MERN stack application; no Firebase dependency.
+
+## Migrating an existing QueueNova Web installation
+
+See `REACT-MIGRATION.md`. This release uses the same `.env`, database URI, seeded accounts and Gemini provider as the vanilla release. Do not reseed an existing database. Work on a separate `react-migration` branch. Run `npm install` (not `npm ci` until the lockfile is refreshed), `npm run build`, `npm test`, `npm run test:frontend`, and `npm audit`.
 
 ## Start on Windows
 
-1. Install Node.js 20+ (22 recommended) and choose one MongoDB option below. Extract this ZIP to a folder you can write to.
-2. Double-click `setup.bat`. It installs packages, builds local Tailwind CSS, copies vendor scripts and Plus Jakarta Sans fonts, and creates `.env` with a random JWT secret and development account password. Internet access is needed for npm installation. Existing `.env` files are never overwritten.
+1. Install Node.js 22.12+ or a supported newer LTS and choose one MongoDB option below. Extract this ZIP to a folder you can write to.
+2. Double-click `setup.bat`. It installs packages, builds React and local Tailwind CSS, copies vendor scripts and Plus Jakarta Sans fonts, and creates `.env` with a random JWT secret and development account password. Internet access is needed for npm installation. Existing `.env` files are never overwritten.
 3. Open `.env` in VS Code. Set `MONGODB_URI` to your actual replica-set connection string. Use the same `APP_URL` and `PORT` you will open in the browser. Do not commit `.env`.
 4. Start MongoDB, then run `seed.bat` (one time). It creates Nova Auto Care and the fictional development records. The `SEED_PASSWORD` in `.env` is the password for the seeded accounts.
 5. Run `start.bat`. Open **http://localhost:5000**. Keep the terminal open.
@@ -21,7 +25,7 @@ npm run seed
 npm run dev
 ```
 
-No separate frontend terminal, Firebase project, React or Vite setup is required.
+The Vite production build is served by Express on the existing port 5000. No separate frontend terminal or Firebase project is required. `npm run dev` builds the frontend, then starts the backend watcher; rebuild/restart after frontend edits.
 
 ### MongoDB Atlas (recommended for a simple shared demo)
 
@@ -79,7 +83,7 @@ Queue statuses are daily per service. Open a new day's queue in Staff if a seede
 
 ## Project organization
 
-`public/index.html` is the shell; `public/js/core.js` provides safe HTML helpers and a centralized Fetch API client; `public/js/public.js` contains public/auth views; `public/js/workspace.js` contains role-specific pages, actions and charts; `public/js/app.js` manages routing, authentication and Socket.IO. `public/css/` contains the design system and local Tailwind build. `server/models/index.js` holds schemas/indexes, `server/services/` contains security and operations, `server/routes/` exposes APIs, `server/scripts/` handles setup/seed, `server/tests/` contains test code. See `docs/` for details and verification limitations.
+`client/index.html` is the Vite HTML entry; `client/src/main.jsx` mounts React and HashRouter; `App.jsx` manages routing, authentication, Socket.IO and interaction handlers; `WorkspaceShell.jsx` provides role navigation; `core.jsx` contains reusable React components, form controls, modal/notification state and the Fetch API client; `public.jsx` contains public/auth JSX views; `workspace.jsx` contains role-specific JSX views, async data loaders and action handlers. Vite builds the client into `dist/`, served by Express. `public/css/` contains the design system and local Tailwind build. `server/models/index.js` holds schemas/indexes, `server/services/` contains security and operations, `server/routes/` exposes APIs, `server/scripts/` handles setup/seed, `server/tests/` contains test code. See `docs/` for details and verification limitations.
 
 ## Troubleshooting
 

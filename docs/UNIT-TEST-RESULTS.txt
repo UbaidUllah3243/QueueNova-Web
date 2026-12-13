@@ -1,48 +1,44 @@
-
-> queuenova-web@1.0.0 test
-> node --test server/tests/*.test.js
-
 TAP version 13
 # Subtest: valid token and appointment transitions
 ok 1 - valid token and appointment transitions
   ---
-  duration_ms: 0.982645
+  duration_ms: 0.786601
   type: 'test'
   ...
 # Subtest: terminal and skipped states are rejected
 ok 2 - terminal and skipped states are rejected
   ---
-  duration_ms: 2.001743
+  duration_ms: 1.583799
   type: 'test'
   ...
 # Subtest: parallel bay wait estimate
 ok 3 - parallel bay wait estimate
   ---
-  duration_ms: 0.461524
+  duration_ms: 0.216576
   type: 'test'
   ...
 # Subtest: local date uses organization timezone
 ok 4 - local date uses organization timezone
   ---
-  duration_ms: 19.224329
+  duration_ms: 14.515785
   type: 'test'
   ...
 # Subtest: operating hours reject closed dates and out of bounds
 ok 5 - operating hours reject closed dates and out of bounds
   ---
-  duration_ms: 1.61552
+  duration_ms: 1.734916
   type: 'test'
   ...
 # Subtest: CSV escapes quotes and spreadsheet formulas
 ok 6 - CSV escapes quotes and spreadsheet formulas
   ---
-  duration_ms: 0.208534
+  duration_ms: 0.378419
   type: 'test'
   ...
 # Subtest: field allowlist and IDs
 ok 7 - field allowlist and IDs
   ---
-  duration_ms: 0.547369
+  duration_ms: 0.828284
   type: 'test'
   ...
 1..7
@@ -53,4 +49,4 @@ ok 7 - field allowlist and IDs
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 91.791309
+# duration_ms 90.020334

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where node >nul 2>&1 || (echo Install Node.js 20 or newer from nodejs.org & pause & exit /b 1)
+where node >nul 2>&1 || (echo Install Node.js 22.12 or newer from nodejs.org & pause & exit /b 1)
 where npm >nul 2>&1 || (echo npm not found. Reinstall Node.js with npm. & pause & exit /b 1)
 call npm install || goto :failed
 call npm run build || goto :failed

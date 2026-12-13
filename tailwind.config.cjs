@@ -1,1 +1,1 @@
-module.exports={content:['./public/**/*.html','./public/js/**/*.js'],theme:{extend:{}},plugins:[]}
+module.exports={content:['./client/index.html','./client/src/**/*.{js,jsx}'],theme:{extend:{}},plugins:[]}

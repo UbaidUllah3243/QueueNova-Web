@@ -1,6 +1,10 @@
 node_modules/
 .env
+.env.*
+!.env.example
 public/vendor/
 public/css/tailwind.css
+dist/
 *.log
+*.bak
 coverage/

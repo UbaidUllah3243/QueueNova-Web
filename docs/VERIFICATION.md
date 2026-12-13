@@ -2,20 +2,19 @@
 
 This is a source-code implementation package. A successful production deployment or full end-to-end validation has **not** been established.
 
-## Checks actually performed
+## React migration verification
 
-- Node.js v22.16.0 was available; all authored JavaScript modules underwent `node --check`.
-- `npm test`: 7 passed, 0 failed. Tests cover valid/invalid service transitions, parallel bay waiting-time estimation, timezone dates, operating-hour validation, CSV escaping and field/ID helpers.
-- `npm run test:integration`: skipped because TEST_MONGODB_URI was unavailable. The suite is included for execution after dependencies and a test replica set are configured.
-- `npm view express version` failed with `EAI_AGAIN` (npm registry DNS/network unavailable). Therefore dependency installation, lockfile generation, package-specific runtime compatibility and Tailwind build were not verified in this environment.
-- Browser smoke test was attempted using Chromium/Playwright and an isolated fixture server. The browser refused navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; no browser smoke test or visual screenshot verification was completed. No fictional test data is served by the production runtime.
-- No real MongoDB database, Gemini API credentials, SMTP server or camera was available to validate actual backend integration. No external service test results are claimed.
+- All seven backend business-logic unit tests passed in the migration environment.
+- All seven React JSX modules transpiled without syntax diagnostics using the locally available TypeScript compiler.
+- 52 public, authentication and role-workspace view cases rendered in an isolated structural compatibility harness using mocked API responses. This is not a React 19 browser test. A React/Vite SSR fixture test is included as `npm run test:frontend` for execution after installing dependencies.
+- The npm registry was unreachable (`EAI_AGAIN`), so the new dependencies could not be installed, the React lockfile could not be regenerated, and a full Vite build and post-migration dependency audit could not be run here. The included lockfile is the original pre-migration lockfile; `npm install` must refresh it.
+- MongoDB, Gemini, SMTP, camera scanning, Socket.IO and real browser interactions must be retested on the target machine. The existing backend route and service code was retained; only static frontend serving was changed.
 
 ## Feature implementation and limitations
 
 Core implementation includes public pages; authentication/verification/reset/invitations; all three workspaces; vehicle/service/staff/bay management; online and walk-in queues; appointment slots, booking and rescheduling; transaction-based status transitions and allocation; scoped QR passes and camera/manual verification; real-time change notifications; service history, feedback, audit log; database-derived analytics; PDF/CSV reports; AI conversations, scoped context and explicit action confirmation; local installation scripts. Those are implemented in source, not proven end-to-end.
 
-Known scope limitations: profile/vehicle image upload is not provided; placeholder car illustrations are SVG icons rather than photorealistic art. Appointment picker groups available dates and times instead of a full graphical month calendar. The browser/email delivery of operational notifications is not implemented (in-app reminders are implemented; email auth flows are implemented). PWA installation and offline functionality are not included. Global search filters workspace navigation, not all database records. Analytics include current bay occupancy and completion counts, not a full historical utilization model. Most lists display the first page; further pagination is exposed in APIs but not all UI pages. PDF exports use textual tables rather than embedded charts. No npm lockfile was generated due to unavailable network access; it will be created by `npm install`. Multi-organization data scoping exists, but staff/admin accounts currently select one active membership; the UI uses Pakistan time for the initial automotive pilot. Full security review, production deployment and actual cross-browser/accessibility testing remain outstanding.
+Known scope limitations: profile/vehicle image upload is not provided; placeholder car illustrations are SVG icons rather than photorealistic art. Appointment picker groups available dates and times instead of a full graphical month calendar. The browser/email delivery of operational notifications is not implemented (in-app reminders are implemented; email auth flows are implemented). PWA installation and offline functionality are not included. Global search filters workspace navigation, not all database records. Analytics include current bay occupancy and completion counts, not a full historical utilization model. Most lists display the first page; further pagination is exposed in APIs but not all UI pages. PDF exports use textual tables rather than embedded charts. The original lockfile is retained as a baseline; it must be updated by `npm install` for the React dependencies. Multi-organization data scoping exists, but staff/admin accounts currently select one active membership; the UI uses Pakistan time for the initial automotive pilot. Full security review, production deployment and actual cross-browser/accessibility testing remain outstanding.
 
 ## Acceptance checks to run after setup
 

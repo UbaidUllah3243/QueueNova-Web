@@ -1,6 +1,6 @@
 # Architecture and database
 
-Browser (HTML, CSS, ES modules) → same-origin REST API (Express) → authorized business services (Mongoose) → MongoDB replica set. Socket.IO carries non-sensitive change invalidations, prompting permitted clients to fetch fresh records. AI uses a server-side Gemini adapter and structured scoped context. JWT session cookies are HttpOnly and session records permit revocation; the API requires a custom request header and rejects conflicting origins. Passwords are bcrypt-hashed. Password reset/verification/invitation secrets are stored as SHA-256 digests with expiration. Development email links are logged only if explicitly enabled.
+Browser (React JSX, React Router, Vite build and existing CSS design system) → same-origin REST API (Express) → authorized business services (Mongoose) → MongoDB replica set. Socket.IO carries non-sensitive change invalidations, prompting permitted clients to fetch fresh records. AI uses a server-side Gemini adapter and structured scoped context. JWT session cookies are HttpOnly and session records permit revocation; the API requires a custom request header and rejects conflicting origins. Passwords are bcrypt-hashed. Password reset/verification/invitation secrets are stored as SHA-256 digests with expiration. Development email links are logged only if explicitly enabled.
 
 ## Collections
 
