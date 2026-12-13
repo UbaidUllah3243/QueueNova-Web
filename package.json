@@ -1,0 +1,40 @@
+{
+  "name": "queuenova-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node server/scripts/assets.js",
+    "build": "tailwindcss -i public/css/tailwind.input.css -o public/css/tailwind.css --minify && node server/scripts/assets.js",
+    "dev": "node --watch server/server.js",
+    "start": "node server/server.js",
+    "seed": "node server/scripts/seed.js",
+    "test": "node --test server/tests/*.test.js",
+    "test:integration": "node --test server/tests/integration.integration.js"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.7",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "html5-qrcode": "^2.3.8",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-static": "^0.468.0",
+    "mongoose": "9.13.4",
+    "nodemailer": "10.6.6",
+    "pdfkit": "^0.16.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "tailwindcss": "^3.4.17"
+  }
+}
